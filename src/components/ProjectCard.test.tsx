@@ -39,7 +39,7 @@ describe("ProjectCard", () => {
     expect(date).toHaveAttribute("datetime", "2026-12-12");
   });
 
-  it("changes from today to one day ago at midnight UTC", () => {
+  it("changes from today to yesterday at midnight UTC", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-12-12T23:59:59Z"));
     render(<ProjectCard project={project} />);
@@ -48,7 +48,7 @@ describe("ProjectCard", () => {
     act(() => {
       vi.advanceTimersByTime(1000);
     });
-    expect(screen.getByRole("time")).toHaveTextContent("Added 1 day ago");
+    expect(screen.getByRole("time")).toHaveTextContent("Added yesterday");
   });
 
   it("shows the owner and description", () => {
