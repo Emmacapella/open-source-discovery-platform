@@ -2,7 +2,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ProjectAddedDate } from "@/components/ProjectAddedDate";
+import { RelativeDate } from "@/components/RelativeDate";
 import { ProjectTags } from "@/components/ProjectTags";
 import {
   getIssuesUrl,
@@ -141,7 +141,7 @@ export async function ProjectDetails({
               <div className="flex items-center justify-between gap-4 py-2.5">
                 <dt className="text-black/70">Last updated</dt>
                 <dd className="font-medium text-black">
-                  <ProjectAddedDate addedOn={project.lastUpdated} prefix="" />
+                  <RelativeDate date={project.lastUpdated} prefix="" />
                 </dd>
               </div>
             ) : null}
@@ -149,7 +149,7 @@ export async function ProjectDetails({
               <div className="flex items-center justify-between gap-4 py-2.5">
                 <dt className="text-black/70">Added</dt>
                 <dd className="font-medium text-black">
-                  <ProjectAddedDate addedOn={project.addedOn} prefix="" />
+                  <RelativeDate date={project.addedOn} prefix="" />
                 </dd>
               </div>
             ) : null}
