@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
-import { ProjectAddedDate } from "@/components/ProjectAddedDate";
+import { RelativeDate } from "@/components/RelativeDate";
 import { ProjectTags } from "@/components/ProjectTags";
 import {
   getIssuesUrl,
@@ -59,7 +59,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
           </a>
         </div>
-        <ProjectAddedDate addedOn={project.addedOn} />
+        <RelativeDate date={project.addedOn} />
       </div>
     </article>
   );
